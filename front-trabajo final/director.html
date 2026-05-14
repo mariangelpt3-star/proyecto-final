@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sufragio Connect - Panel Director</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-brand-icon">📘</div>
+                <h1>Panel Director</h1>
+                <p>Bienvenido al panel de dirección.</p>
+            </div>
+
+            <div class="auth-form">
+                <p>Administra autorizaciones, mensajes y reportes institucionales.</p>
+                <div class="form-group">
+                    <strong>Nombre:</strong> <span id="userName">Cargando...</span>
+                </div>
+                <div class="form-group">
+                    <strong>Correo:</strong> <span id="userEmail"></span>
+                </div>
+                <div class="form-group">
+                    <strong>Rol:</strong> <span id="userRole"></span>
+                </div>
+                <button id="logoutButton" class="auth-button">Cerrar sesión</button>
+            </div>
+        </div>
+        <div class="auth-background">
+            <div class="decoration-1"></div>
+            <div class="decoration-2"></div>
+            <div class="decoration-3"></div>
+        </div>
+    </div>
+
+    <script src="services/utils.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        const session = verificarAutenticacion();
+        if (session.usuario) {
+            if (session.usuario.rol.toLowerCase() !== 'director') {
+                window.location.href = obtenerPaginaPorRol(session.usuario.rol);
+            }
+            document.getElementById('userName').textContent = session.usuario.nombre;
+            document.getElementById('userEmail').textContent = session.usuario.usuario;
+            document.getElementById('userRole').textContent = session.usuario.rol;
+        }
+
+        document.getElementById('logoutButton').addEventListener('click', function() {
+            cerrarSesion();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sufragio Connect - Excusas y Comunicados</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">📘</div>
+                <div>
+                    <span class="brand-title">Sufragio Connect</span>
+                    <span class="brand-subtitle">Colegio del Sufragio</span>
+                </div>
+            </div>
+            <nav class="menu">
+                <button class="menu-item active">Panel de Control</button>
+                <button class="menu-item">Redactar</button>
+                <button class="menu-item">Seguimiento</button>
+                <button class="menu-item">Plantillas</button>
+                <button class="menu-item">Adjuntos</button>
+                <button class="menu-item">Configuración</button>
+            </nav>
+        </aside>
+
+        <main class="main-panel">
+            <header class="topbar">
+                <div>
+                    <h1>Módulo de Redacción Estructurada y Seguimiento</h1>
+                    <p>Envía excusas y correos directos a la directiva del colegio con plantillas prediseñadas, adjuntos y estado de seguimiento.</p>
+                </div>
+                <div class="user-card">
+                    <div id="userInfo">
+                        <span id="userName">Cargando...</span>
+                        <small id="userEmail"></small>
+                    </div>
+                    <button id="logoutButton" class="logout-button" title="Cerrar sesión">🚪</button>
+                </div>
+            </header>
+
+            <div class="pages">
+                <section class="page page-dashboard active" data-page="dashboard">
+                    <div class="dashboard-grid">
+                        <aside class="summary-card">
+                            <div class="card-header">
+                                <h2>Resumen de la Plataforma</h2>
+                            </div>
+                            <div class="status-summary">
+                                <div><strong id="countSent">0</strong><span>Enviados</span></div>
+                                <div><strong id="countReview">0</strong><span>En revisión</span></div>
+                                <div><strong id="countPending">0</strong><span>Pendientes</span></div>
+                            </div>
+                            <div class="quick-notes">
+                                <strong>Bienvenido</strong>
+                                <p>Usa el menú de la izquierda para redactar excusas, ver seguimiento, administrar plantillas y configurar destinatarios con correo y teléfono.</p>
+                            </div>
+                        </aside>
+                        <section class="compose-card small-card">
+                            <div class="card-header">
+                                <h2>Atajos Rápidos</h2>
+                            </div>
+                            <div class="template-list" id="templateList"></div>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="page page-compose" data-page="compose">
+                    <div class="content-grid">
+                        <section class="compose-card">
+                            <div class="card-header">
+                                <h2>Redactar Nueva Excusa / Comunicado</h2>
+                            </div>
+                            <div class="form-group">
+                                <label for="messageType">Tipo de Mensaje</label>
+                                <select id="messageType"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="recipient">Destinatario</label>
+                                <select id="recipient"></select>
+                                <div id="recipientDetails" class="recipient-details"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Asunto</label>
+                                <input id="subject" type="text" placeholder="Asunto automático o personalizado" />
+                            </div>
+                            <div class="form-group">
+                                <label for="body">Cuerpo del Mensaje</label>
+                                <textarea id="body" rows="6" placeholder="Escribe el mensaje aquí..."></textarea>
+                            </div>
+                            <div class="form-group attachments-panel">
+                                <label>Adjuntar Soportes (Certificados)</label>
+                                <div class="attachment-actions">
+                                    <input id="attachmentInput" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple title="Selecciona certificados o documentos de respaldo" aria-label="Selecciona certificados o documentos de respaldo" />
+                                    <button id="addAttachment" type="button">Agregar Documento</button>
+                                </div>
+                                <ul id="attachmentList" class="attachment-list"></ul>
+                                <div id="attachmentPreview" class="attachment-preview"></div>
+                            </div>
+                            <div class="actions-row">
+                                <button id="sendButton" class="primary-button">Enviar Mensaje</button>
+                                <button id="resetButton" class="secondary-button">Limpiar Formulario</button>
+                            </div>
+                        </section>
+
+                        <aside class="summary-card">
+                            <div class="card-header">
+                                <h2>Estado del Mensaje</h2>
+                            </div>
+                            <div class="status-summary">
+                                <div><strong id="countSentCompact">0</strong><span>Enviados</span></div>
+                                <div><strong id="countReviewCompact">0</strong><span>En revisión</span></div>
+                                <div><strong id="countPendingCompact">0</strong><span>Pendientes</span></div>
+                            </div>
+                            <div class="quick-notes">
+                                <strong>Notas:</strong>
+                                <p>Seleccione una plantilla y adjunte el certificado médico o la autorización para enviar rápidamente.</p>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+
+                <section class="page page-tracking" data-page="tracking">
+                    <section class="tracking-card">
+                        <div class="card-header">
+                            <h2>Seguimiento de Estado del Mensaje</h2>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Fecha</th>
+                                        <th>Estudiante</th>
+                                        <th>Destinatario</th>
+                                        <th>Tipo</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="messageTable"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="page page-templates" data-page="templates">
+                    <section class="compose-card">
+                        <div class="card-header">
+                            <h2>Plantillas Prediseñadas</h2>
+                        </div>
+                        <div class="template-list" id="templateListFull"></div>
+                        <p class="template-note">Presiona una plantilla para cargarla en el formulario de redacción.</p>
+                    </section>
+                </section>
+
+                <section class="page page-attachments" data-page="attachments">
+                    <section class="compose-card">
+                        <div class="card-header">
+                            <h2>Adjuntos y Soportes</h2>
+                        </div>
+                        <p>Selecciona los archivos de respaldo para tus excusas y permisos.</p>
+                        <div class="attachment-actions">
+                            <input id="attachmentInputSecondary" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple title="Selecciona certificados o documentos de respaldo" aria-label="Selecciona certificados o documentos de respaldo" />
+                            <button id="addAttachmentSecondary" type="button">Agregar Documento</button>
+                        </div>
+                        <ul id="attachmentListSecondary" class="attachment-list"></ul>
+                        <div class="preview-section">
+                            <h3>Vista previa del adjunto</h3>
+                            <div id="attachmentPreviewSecondary" class="attachment-preview"></div>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="page page-settings" data-page="settings">
+                    <section class="compose-card">
+                        <div class="card-header">
+                            <h2>Configuración de Coordinadores</h2>
+                        </div>
+                        <form id="contactForm" class="settings-form">
+                            <div class="form-group">
+                                <label for="contactName">Nombre del Coordinador</label>
+                                <input id="contactName" type="text" placeholder="Ej. Coordinación Académica" />
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Correo Gmail</label>
+                                <input id="contactEmail" type="email" placeholder="coordinacion@colegio.edu" />
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPhone">Número de Contacto</label>
+                                <input id="contactPhone" type="tel" placeholder="+57 300 000 0000" />
+                            </div>
+                            <div class="actions-row">
+                                <button id="saveContactButton" class="primary-button" type="button">Guardar Coordinador</button>
+                            </div>
+                        </form>
+                        <div class="contacts-table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Coordinador</th>
+                                        <th>Correo</th>
+                                        <th>Teléfono</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="contactsTable"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="services/utils.js"></script>
+    <script src="services/api.js"></script>
+    <script src="auth.js"></script>
+    <script src="index.js"></script>
+    <script>
+        // Cargar datos del usuario
+        function cargarDatosUsuario() {
+            const usuario = localStorage.getItem('usuario');
+            if (usuario) {
+                const datos = JSON.parse(usuario);
+                document.getElementById('userName').textContent = datos.usuario || datos.nombre || 'Usuario';
+                document.getElementById('userEmail').textContent = datos.rol || 'Vendedor';
+
+                const rol = (datos.rol || '').toLowerCase();
+                if (rol !== 'admin' && rol !== 'vendedor') {
+                    window.location.href = obtenerPaginaPorRol(rol);
+                }
+            }
+        }
+
+        // Manejar logout
+        document.getElementById('logoutButton').addEventListener('click', function() {
+            if (confirm('¿Deseas cerrar sesión?')) {
+                cerrarSesion();
+            }
+        });
+
+        // Cargar datos al iniciar
+        cargarDatosUsuario();
+    </script>
+</body>
+</html>

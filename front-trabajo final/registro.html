@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sufragio Connect - Registrarse</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-brand-icon">📘</div>
+                <h1>Sufragio Connect</h1>
+                <p>Crear Nueva Cuenta</p>
+            </div>
+
+            <form class="auth-form" id="registroForm">
+                <div class="form-group">
+                    <label for="nombreCompleto">Nombre Completo</label>
+                    <input 
+                        type="text" 
+                        id="nombreCompleto" 
+                        name="nombreCompleto" 
+                        placeholder="Juan Pérez García" 
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="registroEmail">Correo Electrónico</label>
+                    <input 
+                        type="email" 
+                        id="registroEmail" 
+                        name="registroEmail" 
+                        placeholder="tu.correo@example.com" 
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input 
+                        type="tel" 
+                        id="telefono" 
+                        name="telefono" 
+                        placeholder="+57 300 000 0000" 
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="rolUsuario">Rol de usuario</label>
+                    <select id="rolUsuario" name="rolUsuario" required>
+                        <option value="">Selecciona un rol</option>
+                        <option value="acudiente">Acudiente</option>
+                        <option value="padre">Padre</option>
+                        <option value="director">Director</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="registroPassword">Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="registroPassword" 
+                        name="registroPassword" 
+                        placeholder="••••••••" 
+                        required
+                        minlength="8"
+                    />
+                    <small>Mínimo 8 caracteres</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmarPassword">Confirmar Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="confirmarPassword" 
+                        name="confirmarPassword" 
+                        placeholder="••••••••" 
+                        required
+                        minlength="8"
+                    />
+                </div>
+
+                <div class="form-group checkbox">
+                    <input 
+                        type="checkbox" 
+                        id="terminos" 
+                        name="terminos"
+                        required
+                    />
+                    <label for="terminos">Acepto los términos y condiciones</label>
+                </div>
+
+                <button type="submit" class="auth-button">Crear Cuenta</button>
+            </form>
+
+            <div class="auth-divider">
+                <span>¿Ya tienes cuenta?</span>
+            </div>
+
+            <a href="login.html" class="auth-link">Inicia sesión aquí</a>
+        </div>
+
+        <div class="auth-background">
+            <div class="decoration-1"></div>
+            <div class="decoration-2"></div>
+            <div class="decoration-3"></div>
+        </div>
+    </div>
+
+    <script src="services/utils.js"></script>
+    <script src="services/api.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById('registroForm').addEventListener('submit', handleRegistro);
+    </script>
+</body>
+</html>
